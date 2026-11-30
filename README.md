@@ -1,5 +1,7 @@
 # homelab-stack
 
+*[Français](README.fr.md)*
+
 Docker Compose stacks for my homelab, deployed on the Docker host `192.168.1.100` in `/opt/homelab`.
 Every web service is published by Traefik at `http://<service>.homelab.local`. AdGuard resolves the names.
 
