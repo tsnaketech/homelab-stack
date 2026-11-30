@@ -1,0 +1,52 @@
+services:
+
+  karakeep:
+    image: ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-release}
+    container_name: karakeep
+    hostname: karakeep
+    restart: unless-stopped
+    ports:
+      - "8094:3000"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      MEILI_ADDR: http://karakeep-meilisearch:7700
+      BROWSER_WEB_URL: http://karakeep-chrome:9222
+      DATA_DIR: /data   # do not change: change the mount below instead
+    volumes:
+      - ./data:/data
+    depends_on:
+      - meilisearch
+      - chrome
+
+  chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:release
+    container_name: karakeep-chrome
+    hostname: karakeep-chrome
+    restart: unless-stopped
+    init: true
+    command:
+      - --disable-gpu
+      - --disable-dev-shm-usage
+      - --hide-scrollbars
+      - --disable-blink-features=AutomationControlled
+      - --window-size=1440,900
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.55.0
+    container_name: karakeep-meilisearch
+    hostname: karakeep-meilisearch
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meilisearch:/meili_data
+
+volumes:
+  meilisearch:

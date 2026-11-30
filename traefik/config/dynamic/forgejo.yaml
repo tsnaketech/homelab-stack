@@ -1,0 +1,19 @@
+http:
+  routers:
+    forgejo:
+      rule: "Host(`forgejo.homelab.local`)"
+      entryPoints:
+        - web
+      service: forgejo
+      middlewares:
+        - security-headers
+
+  services:
+    forgejo:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.107:3000"
+        healthCheck:
+          path: /api/healthz
+          interval: 30s
+          timeout: 5s

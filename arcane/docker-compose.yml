@@ -1,0 +1,30 @@
+services:
+
+  arcane:
+    image: ghcr.io/getarcaneapp/manager:latest
+    container_name: arcane
+    hostname: arcane
+    restart: unless-stopped
+    ports:
+      - "3552:3552"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+      - ./builds:/builds
+      # Same path on host and in container, so relative paths in stacks stay valid
+      - /opt/homelab:/opt/homelab
+    healthcheck:
+      test: ["CMD", "/app/arcane", "health", "--timeout", "2s"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  default:
+    name: arcane-network
+    external: true

@@ -1,0 +1,13 @@
+services:
+
+  readeck:
+    image: codeberg.org/readeck/readeck:latest
+    container_name: readeck
+    hostname: readeck
+    restart: unless-stopped
+    ports:
+      - "8088:8000"
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ./data:/readeck

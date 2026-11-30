@@ -1,0 +1,61 @@
+services:
+
+  overleaf:
+    build: .
+    image: sharelatex-custom:latest
+    container_name: overleaf
+    hostname: overleaf
+    # restart: unless-stopped
+    ports:
+      - "8091:80"
+    env_file:
+      - .env          # OVERLEAF_INVITE_TOKEN_SECRET
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      OVERLEAF_APP_NAME: Overleaf Community Edition
+      OVERLEAF_SITE_URL: http://overleaf.homelab.local
+      OVERLEAF_MONGO_URL: mongodb://mongo/overleaf
+      OVERLEAF_REDIS_HOST: redis
+      REDIS_HOST: redis
+      ENABLED_LINKED_FILE_TYPES: "project_file,project_output_file"
+      ENABLE_CONVERSIONS: "true"
+      EMAIL_CONFIRMATION_DISABLED: "true"
+    volumes:
+      - ./data:/var/lib/overleaf
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    stop_grace_period: 60s
+
+  mongo:
+    image: mongo:latest
+    container_name: overleaf-mongo
+    hostname: overleaf-mongo
+    restart: unless-stopped
+    command: "--replSet overleaf"
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - overleaf_mongo:/data/db
+      - ./mongodb-init-replica-set.js:/docker-entrypoint-initdb.d/mongodb-init-replica-set.js
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  redis:
+    image: redis:latest
+    container_name: overleaf-redis
+    hostname: overleaf-redis
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - overleaf_redis:/data
+
+volumes:
+  overleaf_mongo:
+  overleaf_redis:

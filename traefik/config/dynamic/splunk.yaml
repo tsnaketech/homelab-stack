@@ -1,0 +1,32 @@
+http:
+  routers:
+    splunk:
+      rule: "Host(`splunk.homelab.local`)"
+      entryPoints:
+        - websecure
+      service: splunk
+      tls: {}
+
+    splunk-api:
+      rule: "Host(`api.splunk.homelab.local`)"
+      entryPoints:
+        - websecure
+      service: splunk-api
+      tls: {}
+
+  services:
+    splunk:
+      loadBalancer:
+        servers:
+          - url: "https://192.168.1.71:8000"
+        serversTransport: splunk-transport
+
+    splunk-api:
+      loadBalancer:
+        servers:
+          - url: "https://192.168.1.71:8089"
+        serversTransport: splunk-transport
+
+  serversTransports:
+    splunk-transport:
+      insecureSkipVerify: true

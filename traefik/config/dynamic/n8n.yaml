@@ -1,0 +1,19 @@
+http:
+  routers:
+    n8n:
+      rule: "Host(`n8n.homelab.local`)"
+      entryPoints:
+        - web
+      service: n8n
+      middlewares:
+        - security-headers
+
+  services:
+    n8n:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.112:80"
+        healthCheck:
+          path: /healthz
+          interval: 30s
+          timeout: 5s

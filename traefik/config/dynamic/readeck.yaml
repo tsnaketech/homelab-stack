@@ -1,0 +1,19 @@
+http:
+  routers:
+    readeck:
+      rule: "Host(`readeck.homelab.local`)"
+      entryPoints:
+        - web
+      service: readeck
+      middlewares:
+        - security-headers
+
+  services:
+    readeck:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8088"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

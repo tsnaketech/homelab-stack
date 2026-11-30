@@ -1,0 +1,11 @@
+services:
+
+  excalidraw:
+    image: excalidraw/excalidraw:latest
+    container_name: excalidraw
+    hostname: excalidraw
+    # restart: unless-stopped
+    ports:
+      - "8089:80"
+    environment:
+      TZ: ${TZ:-Europe/Paris}

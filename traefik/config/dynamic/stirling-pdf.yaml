@@ -1,0 +1,19 @@
+http:
+  routers:
+    stirling-pdf:
+      rule: "Host(`stirling-pdf.homelab.local`)"
+      entryPoints:
+        - web
+      service: stirling-pdf
+      middlewares:
+        - security-headers
+
+  services:
+    stirling-pdf:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8092"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

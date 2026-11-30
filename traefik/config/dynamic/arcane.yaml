@@ -1,0 +1,19 @@
+http:
+  routers:
+    arcane:
+      rule: "Host(`arcane.homelab.local`)"
+      entryPoints:
+        - web
+      service: arcane
+      middlewares:
+        - security-headers
+
+  services:
+    arcane:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:3552"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

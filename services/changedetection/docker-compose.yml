@@ -1,0 +1,13 @@
+services:
+
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    container_name: changedetection
+    hostname: changedetection
+    restart: unless-stopped
+    ports:
+      - "8086:5000"
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ./data:/datastore

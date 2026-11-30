@@ -1,0 +1,19 @@
+http:
+  routers:
+    wallos:
+      rule: "Host(`wallos.homelab.local`)"
+      entryPoints:
+        - web
+      service: wallos
+      middlewares:
+        - security-headers
+
+  services:
+    wallos:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8282"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

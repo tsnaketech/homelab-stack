@@ -1,0 +1,45 @@
+http:
+  routers:
+    drawio:
+      rule: "Host(`drawio.homelab.local`)"
+      entryPoints:
+        - web
+      service: drawio
+      middlewares:
+        - drawio-headers
+
+  services:
+    drawio:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8087"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s
+
+  middlewares:
+    # draw.io-compatible security headers.
+    # The editor uses eval(), web workers and blob: URLs:
+    # a strict CSP (default-src 'self' only) results in a blank page.
+    drawio-headers:
+      headers:
+        # SAMEORIGIN rather than DENY: lightbox/embed mode uses an iframe
+        frameDeny: false
+        customResponseHeaders:
+          X-Frame-Options: "SAMEORIGIN"
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        contentSecurityPolicy: >-
+          default-src 'self';
+          script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;
+          style-src 'self' 'unsafe-inline';
+          img-src 'self' data: blob:;
+          font-src 'self' data:;
+          connect-src 'self' blob: data:;
+          worker-src 'self' blob:;
+          child-src 'self' blob:;
+          frame-src 'self' blob: data:;
+          frame-ancestors 'self';
+

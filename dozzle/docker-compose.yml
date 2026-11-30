@@ -1,0 +1,25 @@
+services:
+
+  dozzle:
+    image: amir20/dozzle:v11.5.0   # keep agents on the same version
+    container_name: dozzle
+    hostname: dozzle
+    restart: unless-stopped
+    ports:
+      - "8096:8080"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      DOZZLE_HOSTNAME: ${DOZZLE_HOSTNAME:-homelab}
+      DOZZLE_REMOTE_AGENT: ${DOZZLE_REMOTE_AGENT:-}
+      DOZZLE_NO_ANALYTICS: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "/dozzle", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

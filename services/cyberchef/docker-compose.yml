@@ -1,0 +1,11 @@
+services:
+
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:latest
+    container_name: cyberchef
+    hostname: cyberchef
+    # restart: unless-stopped
+    ports:
+      - "8085:80"
+    environment:
+      TZ: ${TZ:-Europe/Paris}

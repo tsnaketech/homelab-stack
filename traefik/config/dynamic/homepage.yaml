@@ -1,0 +1,19 @@
+http:
+  routers:
+    homepage:
+      rule: "Host(`homepage.homelab.local`)"
+      entryPoints:
+        - web
+      service: homepage
+      middlewares:
+        - security-headers
+
+  services:
+    homepage:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8095"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

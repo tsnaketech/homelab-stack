@@ -1,0 +1,19 @@
+services:
+
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    container_name: libretranslate
+    hostname: libretranslate
+    restart: unless-stopped
+    ports:
+      - "8090:5000"
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      LT_API_KEYS: "true"
+    volumes:
+      - libretranslate_api_keys:/app/db                     # API keys database
+      - libretranslate_models:/home/libretranslate/.local   # translation models
+
+volumes:
+  libretranslate_api_keys:
+  libretranslate_models:

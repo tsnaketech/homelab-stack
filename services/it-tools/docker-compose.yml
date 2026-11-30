@@ -1,0 +1,11 @@
+services:
+
+  it-tools:
+    image: corentinth/it-tools:latest
+    container_name: it-tools
+    hostname: it-tools
+    # restart: unless-stopped
+    ports:
+      - "8093:80"   # 8088 is used by readeck
+    environment:
+      TZ: ${TZ:-Europe/Paris}

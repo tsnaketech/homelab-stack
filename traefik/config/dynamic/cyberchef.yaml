@@ -1,0 +1,19 @@
+http:
+  routers:
+    cyberchef:
+      rule: "Host(`cyberchef.homelab.local`)"
+      entryPoints:
+        - web
+      service: cyberchef
+      middlewares:
+        - security-headers
+
+  services:
+    cyberchef:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8085"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

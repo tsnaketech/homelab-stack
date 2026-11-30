@@ -1,0 +1,19 @@
+http:
+  routers:
+    libretranslate:
+      rule: "Host(`libretranslate.homelab.local`)"
+      entryPoints:
+        - web
+      service: libretranslate
+      middlewares:
+        - security-headers
+
+  services:
+    libretranslate:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8090"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

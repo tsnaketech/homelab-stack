@@ -1,0 +1,19 @@
+http:
+  routers:
+    overleaf:
+      rule: "Host(`overleaf.homelab.local`)"
+      entryPoints:
+        - web
+      service: overleaf
+      middlewares:
+        - security-headers
+
+  services:
+    overleaf:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8091"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s
