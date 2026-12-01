@@ -3,7 +3,7 @@ http:
     drawio:
       rule: "Host(`drawio.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: drawio
       middlewares:
         - drawio-headers

@@ -3,7 +3,7 @@ http:
     overleaf:
       rule: "Host(`overleaf.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: overleaf
       middlewares:
         - security-headers

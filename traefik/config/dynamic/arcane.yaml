@@ -3,7 +3,7 @@ http:
     arcane:
       rule: "Host(`arcane.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: arcane
       middlewares:
         - security-headers

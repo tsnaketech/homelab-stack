@@ -3,7 +3,7 @@ http:
     karakeep:
       rule: "Host(`karakeep.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: karakeep
       middlewares:
         - security-headers

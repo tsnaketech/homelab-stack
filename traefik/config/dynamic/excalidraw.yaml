@@ -3,7 +3,7 @@ http:
     excalidraw:
       rule: "Host(`excalidraw.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: excalidraw
       middlewares:
         - security-headers

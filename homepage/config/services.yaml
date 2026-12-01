@@ -1,40 +1,40 @@
 - Infrastructure:
     - Traefik:
         icon: traefik.png
-        href: http://traefik.homelab.local
+        href: https://traefik.homelab.local
         description: Reverse proxy
         server: local
         container: traefik
         siteMonitor: http://192.168.1.100:8888
     - Arcane:
         icon: arcane.png
-        href: http://arcane.homelab.local
+        href: https://arcane.homelab.local
         description: Docker stack management
         server: local
         container: arcane
         siteMonitor: http://192.168.1.100:3552
     - Dozzle:
         icon: dozzle.png
-        href: http://dozzle.homelab.local
+        href: https://dozzle.homelab.local
         description: Container logs
         server: local
         container: dozzle
         siteMonitor: http://192.168.1.100:8096
     - AdGuard:
         icon: adguard-home.png
-        href: http://adguard.homelab.local
+        href: https://adguard.homelab.local
         description: DNS and ad blocking
         server: local
         container: adguard
         siteMonitor: http://192.168.1.100:8083
     - Forgejo:
         icon: forgejo.png
-        href: http://forgejo.homelab.local
+        href: https://forgejo.homelab.local
         description: Git forge (LXC 107)
         siteMonitor: http://192.168.1.107:3000
     - n8n:
         icon: n8n.png
-        href: http://n8n.homelab.local
+        href: https://n8n.homelab.local
         description: Workflow automation (LXC 112)
         siteMonitor: http://192.168.1.112
     - Nod:
@@ -51,35 +51,35 @@
 - Productivity:
     - Karakeep:
         icon: karakeep.png
-        href: http://karakeep.homelab.local
+        href: https://karakeep.homelab.local
         description: Bookmarks
         server: local
         container: karakeep
         siteMonitor: http://192.168.1.100:8094
     - Readeck:
         icon: readeck.png
-        href: http://readeck.homelab.local
+        href: https://readeck.homelab.local
         description: Read later
         server: local
         container: readeck
         siteMonitor: http://192.168.1.100:8088
     - FreshRSS:
         icon: freshrss.png
-        href: http://freshrss.homelab.local
+        href: https://freshrss.homelab.local
         description: RSS reader
         server: local
         container: freshrss
         siteMonitor: http://192.168.1.100:8084
     - Wallos:
         icon: wallos.png
-        href: http://wallos.homelab.local
+        href: https://wallos.homelab.local
         description: Subscription tracking
         server: local
         container: wallos
         siteMonitor: http://192.168.1.100:8282
     - Overleaf:
         icon: overleaf.png
-        href: http://overleaf.homelab.local
+        href: https://overleaf.homelab.local
         description: LaTeX editor
         server: local
         container: overleaf
@@ -88,49 +88,49 @@
 - Tools:
     - CyberChef:
         icon: cyberchef.png
-        href: http://cyberchef.homelab.local
+        href: https://cyberchef.homelab.local
         description: Data encoding and analysis
         server: local
         container: cyberchef
         siteMonitor: http://192.168.1.100:8085
     - IT-Tools:
         icon: it-tools.png
-        href: http://it-tools.homelab.local
+        href: https://it-tools.homelab.local
         description: Developer utilities
         server: local
         container: it-tools
         siteMonitor: http://192.168.1.100:8093
     - Excalidraw:
         icon: excalidraw.png
-        href: http://excalidraw.homelab.local
+        href: https://excalidraw.homelab.local
         description: Whiteboard
         server: local
         container: excalidraw
         siteMonitor: http://192.168.1.100:8089
     - draw.io:
         icon: draw-io.png
-        href: http://drawio.homelab.local
+        href: https://drawio.homelab.local
         description: Diagrams
         server: local
         container: drawio
         siteMonitor: http://192.168.1.100:8087
     - Stirling-PDF:
         icon: stirling-pdf.png
-        href: http://stirling-pdf.homelab.local
+        href: https://stirling-pdf.homelab.local
         description: PDF tools
         server: local
         container: stirling-pdf
         siteMonitor: http://192.168.1.100:8092
     - LibreTranslate:
         icon: libretranslate.png
-        href: http://libretranslate.homelab.local
+        href: https://libretranslate.homelab.local
         description: Translation
         server: local
         container: libretranslate
         siteMonitor: http://192.168.1.100:8090
     - changedetection:
         icon: changedetection.png
-        href: http://changedetection.homelab.local
+        href: https://changedetection.homelab.local
         description: Website change monitoring
         server: local
         container: changedetection

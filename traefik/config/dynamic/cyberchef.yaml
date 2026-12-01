@@ -3,7 +3,7 @@ http:
     cyberchef:
       rule: "Host(`cyberchef.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: cyberchef
       middlewares:
         - security-headers

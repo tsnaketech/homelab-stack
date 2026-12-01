@@ -3,7 +3,7 @@ http:
     wallos:
       rule: "Host(`wallos.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: wallos
       middlewares:
         - security-headers

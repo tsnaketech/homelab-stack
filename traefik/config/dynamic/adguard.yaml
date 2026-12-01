@@ -3,7 +3,7 @@ http:
     adguard:
       rule: "Host(`adguard.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: adguard
       middlewares:
         - security-headers

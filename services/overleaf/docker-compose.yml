@@ -13,7 +13,7 @@ services:
     environment:
       TZ: ${TZ:-Europe/Paris}
       OVERLEAF_APP_NAME: Overleaf Community Edition
-      OVERLEAF_SITE_URL: http://overleaf.homelab.local
+      OVERLEAF_SITE_URL: https://overleaf.homelab.local
       OVERLEAF_MONGO_URL: mongodb://mongo/overleaf
       OVERLEAF_REDIS_HOST: redis
       REDIS_HOST: redis

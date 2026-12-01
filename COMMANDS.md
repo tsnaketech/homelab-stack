@@ -48,3 +48,37 @@ git ls-remote "$GH_REPO" main                 # must match: git rev-parse HEAD
 unset FJ_TOKEN GH_TOKEN
 ```
 List: `GET .../push_mirrors` · Delete: `DELETE .../push_mirrors/<remote_name>` (name from the list).
+
+## HTTPS (local CA)
+All services are served at `https://<service>.homelab.local`; HTTP redirects to HTTPS.
+The certificate `*.homelab.local` (+ `*.splunk.homelab.local`) is signed by a homelab root CA:
+
+| File | Content |
+|------|---------|
+| `traefik/homelab-ca.crt` | Public root certificate, to install on every device (valid until 2036) |
+| `/root/homelab-ca/` | CA private key and OpenSSL configs. **Not in git, back it up.** |
+| `traefik/certs/homelab.{crt,key}` | Certificate served by Traefik (`config/dynamic/tls.yaml`), valid 825 days |
+
+The CA is name-constrained: it can only sign `homelab.local` names and `192.168.1.0/24` addresses.
+
+### Trust the CA on a device
+- **Windows**: double-click `homelab-ca.crt` → Install → Local Machine → *Trusted Root Certification Authorities*.
+- **macOS**: `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain homelab-ca.crt`
+- **Debian/Ubuntu**: `sudo cp homelab-ca.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates`
+- **Android**: Settings → Security → Encryption & credentials → Install a certificate → CA certificate.
+- **iOS**: open the file, install the profile, then Settings → General → About → Certificate Trust Settings → enable it.
+- **Firefox** uses its own store: Settings → Certificates → View Certificates → Authorities → Import.
+
+Check the fingerprint after download: `openssl x509 -in homelab-ca.crt -noout -fingerprint -sha256`
+→ `0E:ED:26:FE:C8:07:54:A2:6B:DD:D3:7B:EB:28:CA:11:C6:15:4C:D4:0D:C5:D2:3D:F0:10:29:0E:CA:64:F2:51`
+
+### Renew the certificate (before March 2029)
+Add a name: edit `subjectAltName` in `/root/homelab-ca/leaf.cnf` first.
+```bash
+cd /root/homelab-ca
+openssl req -new -key /opt/homelab/traefik/certs/homelab.key -config leaf.cnf -out leaf.csr
+openssl x509 -req -in leaf.csr -CA homelab-ca.crt -CAkey ca.key -CAserial homelab-ca.srl \
+  -days 825 -sha256 -extfile leaf.cnf -extensions v3 -out leaf.crt
+cat leaf.crt homelab-ca.crt > /opt/homelab/traefik/certs/homelab.crt
+openssl x509 -in leaf.crt -noout -enddate      # Traefik reloads the file by itself
+```

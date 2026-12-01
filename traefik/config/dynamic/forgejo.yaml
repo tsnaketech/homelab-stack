@@ -3,7 +3,7 @@ http:
     forgejo:
       rule: "Host(`forgejo.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: forgejo
       middlewares:
         - security-headers

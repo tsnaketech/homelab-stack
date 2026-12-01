@@ -3,7 +3,7 @@ http:
     libretranslate:
       rule: "Host(`libretranslate.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: libretranslate
       middlewares:
         - security-headers

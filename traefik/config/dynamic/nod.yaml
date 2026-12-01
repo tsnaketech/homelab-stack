@@ -1,6 +1,6 @@
 http:
   routers:
-    # Nod requires an HTTPS origin: serve it on websecure with Traefik's default (self-signed) certificate
+    # Nod requires an HTTPS origin
     nod:
       rule: "Host(`nod.homelab.local`)"
       entryPoints:
@@ -9,20 +9,6 @@ http:
       tls: {}
       middlewares:
         - security-headers
-
-    nod-http:
-      rule: "Host(`nod.homelab.local`)"
-      entryPoints:
-        - web
-      service: nod
-      middlewares:
-        - nod-https-redirect
-
-  middlewares:
-    nod-https-redirect:
-      redirectScheme:
-        scheme: https
-        permanent: true
 
   services:
     nod:

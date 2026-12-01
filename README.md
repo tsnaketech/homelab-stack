@@ -9,16 +9,16 @@ Every web service is published by Traefik at `http://<service>.homelab.local`. A
 
 | Path | Content |
 |------|---------|
-| `traefik/` | Reverse proxy (ports 80/443, dashboard 8888). Routes live in `config/dynamic/<service>.yaml`. |
+| `traefik/` | Reverse proxy (ports 80/443, dashboard 8888). Routes live in `config/dynamic/<service>.yaml`. `homelab-ca.crt`: root CA to install on your devices for HTTPS. |
 | `arcane/` | Web UI that manages the stacks in `services/`. |
 | `homepage/` | Dashboard (`config/*.yaml`). |
 | `dozzle/` | Container logs, with agents on the other hosts. |
 | `services/<name>/` | One directory per application: `docker-compose.yml` + `.env.example`. |
-| `services/PORTS.md` | Port and URL of every service, plus the next free port. |
-| `services/COMMANDS.md` | Common commands: managing a stack, adding a service, GitHub mirror. |
+| `PORTS.md` | Port and URL of every service, plus the next free port. |
+| `COMMANDS.md` | Common commands: managing a stack, adding a service, GitHub mirror. |
 | `VM-INIT.md` | Checklist to prepare a new Debian VM/LXC for a stack. |
 
-Some services run on other machines (Forgejo, n8n, Nod); `services/PORTS.md` lists them.
+Some services run on other machines (Forgejo, n8n, Nod); `PORTS.md` lists them.
 
 ## Deploy a stack
 
@@ -35,5 +35,5 @@ Back them up separately.
 
 ## Repositories
 
-- Main: Forgejo, `http://forgejo.homelab.local/tsnaketech/homelab-stack`
+- Main: Forgejo, `https://forgejo.homelab.local/tsnaketech/homelab-stack`
 - Mirror (read only, synced by Forgejo on every push): https://github.com/tsnaketech/homelab-stack

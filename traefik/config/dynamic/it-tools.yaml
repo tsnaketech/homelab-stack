@@ -3,7 +3,7 @@ http:
     it-tools:
       rule: "Host(`it-tools.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: it-tools
       middlewares:
         - security-headers

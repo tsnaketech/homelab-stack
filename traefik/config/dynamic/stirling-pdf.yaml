@@ -3,7 +3,7 @@ http:
     stirling-pdf:
       rule: "Host(`stirling-pdf.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: stirling-pdf
       middlewares:
         - security-headers

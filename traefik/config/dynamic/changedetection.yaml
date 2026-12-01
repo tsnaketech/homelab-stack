@@ -3,7 +3,7 @@ http:
     changedetection:
       rule: "Host(`changedetection.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: changedetection
       middlewares:
         - security-headers

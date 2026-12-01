@@ -3,7 +3,7 @@ http:
     freshrss:
       rule: "Host(`freshrss.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: freshrss
       middlewares:
         - security-headers

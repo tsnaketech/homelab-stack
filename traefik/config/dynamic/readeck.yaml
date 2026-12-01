@@ -3,7 +3,7 @@ http:
     readeck:
       rule: "Host(`readeck.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: readeck
       middlewares:
         - security-headers

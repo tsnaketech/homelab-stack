@@ -12,13 +12,15 @@ Read `README.md` first for the layout. This repo is the live configuration of `/
 
 ## Conventions for a service
 
-Follow "Add a service" in `services/COMMANDS.md`:
+Follow "Add a service" in `COMMANDS.md`:
 
 - `services/<name>/docker-compose.yml` with `image` (pinned version when possible), `container_name`, `hostname`,
   `restart: unless-stopped`, quoted `ports`, `TZ: ${TZ:-Europe/Paris}`, relative volumes (`./data`), `env_file: .env`.
-- Take the next free port from `services/PORTS.md` and update the table and the "Next free port" line.
-- Add the Traefik route `traefik/config/dynamic/<name>.yaml` (copy an existing one: entrypoint `web`,
+- Take the next free port from `PORTS.md` and update the table and the "Next free port" line.
+- Add the Traefik route `traefik/config/dynamic/<name>.yaml` (copy an existing one: entrypoint `websecure`,
   middleware `security-headers`, backend `http://192.168.1.100:<port>`). Traefik reloads this directory by itself.
+  HTTPS is automatic for `<name>.homelab.local` (wildcard certificate); a deeper name needs a new certificate (see "HTTPS" in `COMMANDS.md`).
+- Apps that need their public URL (e.g. `NEXTAUTH_URL`, `*_APP_URL`, `*_SITE_URL`) use `https://<name>.homelab.local`.
 - Add the service to `homepage/config/services.yaml` if it should appear on the dashboard.
 
 ## Making changes

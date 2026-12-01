@@ -3,7 +3,7 @@ http:
     homepage:
       rule: "Host(`homepage.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: homepage
       middlewares:
         - security-headers

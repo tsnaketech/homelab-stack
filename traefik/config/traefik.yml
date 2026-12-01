@@ -9,8 +9,16 @@ api:
 entryPoints:
   web:
     address: ":80"
+    http:
+      redirections:          # every HTTP request is redirected to HTTPS
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
   websecure:
     address: ":443"
+    http:
+      tls: {}                # TLS on every router of this entrypoint (certificate: dynamic/tls.yaml)
 
 providers:
   docker:

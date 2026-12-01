@@ -3,7 +3,7 @@ http:
     dozzle:
       rule: "Host(`dozzle.homelab.local`)"
       entryPoints:
-        - web
+        - websecure
       service: dozzle
       middlewares:
         - security-headers
