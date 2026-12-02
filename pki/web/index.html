@@ -61,6 +61,17 @@
     <h2>Windows</h2>
     <ol><li>Open <code>lab-root-ca.crt</code> → <em>Install Certificate</em> → <em>Local Machine</em>.</li>
     <li>Choose <em>Place all certificates in the following store</em> → <em>Trusted Root Certification Authorities</em>.</li></ol>
+    <p>Or in PowerShell (checks the fingerprint first; use <code>Cert:\LocalMachine\Root</code> as administrator for all users):</p>
+    <pre><code>Invoke-WebRequest http://pki.lab.local/lab-root-ca.crt -OutFile $env:TEMP\lab-root-ca.crt
+(Get-PfxCertificate $env:TEMP\lab-root-ca.crt).GetCertHashString('SHA256')
+# must print FEDF469B3A9CA0CA1F215E9DC23FBC3806DB2EDF6AD39DDCD0CC96E36A0E2F1F
+Import-Certificate -FilePath $env:TEMP\lab-root-ca.crt -CertStoreLocation Cert:\CurrentUser\Root</code></pre>
+  </section>
+  <section>
+    <h2>Git for Windows</h2>
+    <p>Git uses its own OpenSSL bundle and ignores the Windows store (<code>SSL certificate problem: unable to get local issuer certificate</code>). Once the CA is installed in Windows:</p>
+    <pre><code>git config --global http.sslBackend schannel</code></pre>
+    <p>Never use <code>http.sslVerify false</code>.</p>
   </section>
   <section>
     <h2>iPhone / iPad</h2>
