@@ -43,6 +43,8 @@ Follow "Add a service" in `COMMANDS.md`:
 ## TLS and DNS
 
 - Internal names are `*.lab.local`, resolved by AdGuard `192.168.1.32` (rewrite `*.lab.local` -> `192.168.1.100`).
+  `services/adguard` (route to `192.168.1.100:8083`) is a future replacement, not started yet: do not repoint the
+  route to `.32`. Other services under `services/` may also be stopped on purpose (route answers 503).
 - The lab root CA is name-constrained to `lab.local` and `192.168.1.0/24`: it cannot sign public names.
   Its key is offline in `/root/lab-pki/`; never copy it, never commit it.
 - A host outside Traefik that talks to a lab service must trust `pki/web/lab-root-ca.crt`; do not use
