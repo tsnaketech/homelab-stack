@@ -67,6 +67,23 @@ Root fingerprint: `FE:DF:46:9B:3A:9C:A0:CA:1F:21:5E:9D:C2:3F:BC:38:06:DB:2E:DF:6
 Open `http://pki.lab.local` on the device and follow the instructions for its OS.
 Linux hosts: `curl -fsS http://pki.lab.local/install.sh | sudo sh` (checks the fingerprint).
 
+#### Windows (and Git for Windows)
+Install the root CA in the Windows store (PowerShell):
+```powershell
+Invoke-WebRequest http://pki.lab.local/lab-root-ca.crt -OutFile $env:TEMP\lab-root-ca.crt
+(Get-PfxCertificate $env:TEMP\lab-root-ca.crt).GetCertHashString('SHA256')
+# must print FEDF469B3A9CA0CA1F215E9DC23FBC3806DB2EDF6AD39DDCD0CC96E36A0E2F1F, otherwise stop
+Import-Certificate -FilePath $env:TEMP\lab-root-ca.crt -CertStoreLocation Cert:\CurrentUser\Root
+# all users of the PC: Cert:\LocalMachine\Root from an administrator PowerShell
+```
+Git for Windows uses its own OpenSSL bundle and ignores the Windows store
+(`SSL certificate problem: unable to get local issuer certificate`). Make it use the Windows store:
+```powershell
+git config --global http.sslBackend schannel
+```
+Alternative that keeps OpenSSL, scoped to one host: `git config --global http.https://forgejo.lab.local/.sslCAInfo "$env:USERPROFILE\lab-root-ca.crt"`.
+Never use `http.sslVerify false`.
+
 ### A new service
 Nothing to do: a router on `websecure` with `Host(`<name>.lab.local`)` gets its certificate from step-ca on first load.
 Requirements: AdGuard (`192.168.1.32`) resolves the name to `192.168.1.100` (rewrite `*.lab.local`), and the name is under `lab.local`.
