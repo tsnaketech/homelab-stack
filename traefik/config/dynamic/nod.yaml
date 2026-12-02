@@ -2,11 +2,10 @@ http:
   routers:
     # Nod requires an HTTPS origin
     nod:
-      rule: "Host(`nod.homelab.local`)"
+      rule: "Host(`nod.lab.local`)"
       entryPoints:
         - websecure
       service: nod
-      tls: {}
       middlewares:
         - security-headers
 
@@ -17,6 +16,6 @@ http:
           - url: "http://192.168.1.111:4310"
         healthCheck:
           path: /
-          hostname: nod.homelab.local
+          hostname: nod.lab.local
           interval: 30s
           timeout: 5s

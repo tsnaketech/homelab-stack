@@ -1,0 +1,17 @@
+# HTTP -> HTTPS for every host, except routers on "web" with a higher priority (pki.lab.local).
+http:
+  routers:
+    http-to-https:
+      rule: "HostRegexp(`^.+$`)"
+      entryPoints:
+        - web
+      priority: 1
+      service: noop@internal
+      middlewares:
+        - to-https
+
+  middlewares:
+    to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true

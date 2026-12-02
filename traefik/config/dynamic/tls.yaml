@@ -1,11 +1,6 @@
-# Default certificate for *.homelab.local, signed by the homelab root CA.
-# Files live in traefik/certs/ (not in git); see "HTTPS" in COMMANDS.md to renew them.
+# Certificates come from the lab step-ca (certificatesResolvers.stepca in traefik.yml).
+# Emergency fallback certificate: config/fallback/tls-fallback.yaml
 tls:
-  stores:
-    default:
-      defaultCertificate:
-        certFile: /etc/traefik/certs/homelab.crt
-        keyFile: /etc/traefik/certs/homelab.key
   options:
     default:
       minVersion: VersionTLS12

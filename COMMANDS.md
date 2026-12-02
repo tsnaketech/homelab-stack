@@ -49,36 +49,52 @@ unset FJ_TOKEN GH_TOKEN
 ```
 List: `GET .../push_mirrors` · Delete: `DELETE .../push_mirrors/<remote_name>` (name from the list).
 
-## HTTPS (local CA)
-All services are served at `https://<service>.homelab.local`; HTTP redirects to HTTPS.
-The certificate `*.homelab.local` (+ `*.splunk.homelab.local`) is signed by a homelab root CA:
+## HTTPS (lab PKI, step-ca)
+All services are served at `https://<service>.lab.local`; HTTP redirects to HTTPS, except `http://pki.lab.local`.
 
-| File | Content |
-|------|---------|
-| `traefik/homelab-ca.crt` | Public root certificate, to install on every device (valid until 2036) |
-| `/root/homelab-ca/` | CA private key and OpenSSL configs. **Not in git, back it up.** |
-| `traefik/certs/homelab.{crt,key}` | Certificate served by Traefik (`config/dynamic/tls.yaml`), valid 825 days |
+| Piece | Where |
+|-------|-------|
+| Root CA "Lab Root CA" (until 2036, name-constrained to `lab.local` + `192.168.1.0/24`) | Cert: `pki/web/lab-root-ca.crt`. **Key offline in `/root/lab-pki/` (not in git, back it up)** |
+| Intermediate CA + step-ca | `pki/` stack, `https://192.168.1.100:8097` (data in `pki/data/`, not in git) |
+| Distribution page | `http://pki.lab.local` (`pki/web/`): `.crt`, Apple profile, Linux script, fingerprint |
+| Service certificates | Traefik ACME resolver `stepca`: one 90-day certificate per router, renewed automatically (`traefik/acme/acme.json`) |
+| Emergency wildcard `*.lab.local` (until Dec 2028) | `traefik/certs/lab.{crt,key}`, enabled only via `traefik/config/fallback/tls-fallback.yaml` |
 
-The CA is name-constrained: it can only sign `homelab.local` names and `192.168.1.0/24` addresses.
+Provisioners: `acme` (ACME, 90 days) and `admin` (JWK, up to 2 years; password in `/root/lab-pki/provisioner.pass`).
+Root fingerprint: `FE:DF:46:9B:3A:9C:A0:CA:1F:21:5E:9D:C2:3F:BC:38:06:DB:2E:DF:6A:D3:9D:DC:D0:CC:96:E3:6A:0E:2F:1F`
 
 ### Trust the CA on a device
-- **Windows**: double-click `homelab-ca.crt` → Install → Local Machine → *Trusted Root Certification Authorities*.
-- **macOS**: `sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain homelab-ca.crt`
-- **Debian/Ubuntu**: `sudo cp homelab-ca.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates`
-- **Android**: Settings → Security → Encryption & credentials → Install a certificate → CA certificate.
-- **iOS**: open the file, install the profile, then Settings → General → About → Certificate Trust Settings → enable it.
-- **Firefox** uses its own store: Settings → Certificates → View Certificates → Authorities → Import.
+Open `http://pki.lab.local` on the device and follow the instructions for its OS.
+Linux hosts: `curl -fsS http://pki.lab.local/install.sh | sudo sh` (checks the fingerprint).
 
-Check the fingerprint after download: `openssl x509 -in homelab-ca.crt -noout -fingerprint -sha256`
-→ `0E:ED:26:FE:C8:07:54:A2:6B:DD:D3:7B:EB:28:CA:11:C6:15:4C:D4:0D:C5:D2:3D:F0:10:29:0E:CA:64:F2:51`
+### A new service
+Nothing to do: a router on `websecure` with `Host(`<name>.lab.local`)` gets its certificate from step-ca on first load.
+Requirements: AdGuard (`192.168.1.32`) resolves the name to `192.168.1.100` (rewrite `*.lab.local`), and the name is under `lab.local`.
 
-### Renew the certificate (before March 2029)
-Add a name: edit `subjectAltName` in `/root/homelab-ca/leaf.cnf` first.
+### Check / troubleshoot
 ```bash
-cd /root/homelab-ca
-openssl req -new -key /opt/homelab/traefik/certs/homelab.key -config leaf.cnf -out leaf.csr
-openssl x509 -req -in leaf.csr -CA homelab-ca.crt -CAkey ca.key -CAserial homelab-ca.srl \
-  -days 825 -sha256 -extfile leaf.cnf -extensions v3 -out leaf.crt
-cat leaf.crt homelab-ca.crt > /opt/homelab/traefik/certs/homelab.crt
-openssl x509 -in leaf.crt -noout -enddate      # Traefik reloads the file by itself
+docker compose -f /opt/homelab/pki/docker-compose.yml ps                      # step-ca must be healthy
+grep -iE 'acme|lego' /opt/homelab/traefik/logs/traefik.log | tail               # issuance / renewal
+echo | openssl s_client -connect 127.0.0.1:443 -servername <name>.lab.local 2>/dev/null | openssl x509 -noout -issuer -enddate
 ```
+Do not put a default certificate in `traefik/config/dynamic/`: Traefik would consider every name covered and stop asking step-ca.
+
+### Certificate for something outside Traefik (Proxmox, Splunk, …)
+- ACME client: directory `https://192.168.1.100:8097/acme/acme/directory`, trust `lab-root-ca.crt`.
+- Or manually (up to 2 years):
+```bash
+docker exec -it step-ca step ca certificate host.lab.local host.crt host.key --provisioner admin --not-after 8760h
+docker cp step-ca:/home/step/host.crt . && docker cp step-ca:/home/step/host.key . && docker exec step-ca rm /home/step/host.crt /home/step/host.key
+```
+
+### Renew the emergency wildcard (before December 2028)
+```bash
+docker exec -i step-ca sh -c 'umask 077; cat > /tmp/pp; cd /tmp && step ca certificate "*.lab.local" lab.crt lab.key \
+  --san "*.lab.local" --san lab.local --san "*.splunk.lab.local" --provisioner admin \
+  --provisioner-password-file /tmp/pp --not-after 17520h --kty RSA --size 2048 -f; rm -f /tmp/pp' < /root/lab-pki/provisioner.pass
+docker cp step-ca:/tmp/lab.crt /opt/homelab/traefik/certs/lab.crt && docker cp step-ca:/tmp/lab.key /opt/homelab/traefik/certs/lab.key
+docker exec step-ca rm -f /tmp/lab.crt /tmp/lab.key; chmod 600 /opt/homelab/traefik/certs/lab.key
+```
+
+### Intermediate CA (expires 10 years after creation, Dec 2036)
+Re-signing it needs the offline root key (`/root/lab-pki/root_ca.key`, password `root.pass`): see `step ca init --root --key` / `step certificate create --profile intermediate-ca`.

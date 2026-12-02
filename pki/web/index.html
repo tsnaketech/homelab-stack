@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab PKI</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1d2329; --muted:#5b6670; --bg:#f7f8fa; --card:#fff; --line:#dde2e7; --accent:#1f6feb; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e9ec; --muted:#9aa5b1; --bg:#14181c; --card:#1c2227; --line:#2c343b; --accent:#58a6ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 60px; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  .lead { color:var(--muted); margin:0 0 28px; }
+  .dl { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 28px; }
+  .dl a { display:inline-block; padding:10px 16px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+  .dl a.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin:0 0 12px; }
+  h2 { font-size:17px; margin:0 0 6px; }
+  ol { margin:0; padding-left:20px; }
+  code, .fp { font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .fp { word-break:break-all; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  pre { margin:6px 0 0; padding:10px; overflow-x:auto; background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+  footer { color:var(--muted); font-size:14px; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lab PKI</h1>
+  <p class="lead">Install the <strong>Lab Root CA</strong> once on each device to trust every <code>https://*.lab.local</code> service.</p>
+
+  <div class="dl">
+    <a href="/lab-root-ca.crt">Root CA (.crt)</a>
+    <a class="alt" href="/lab-root-ca.mobileconfig">Apple profile</a>
+    <a class="alt" href="/lab-root-ca.der.crt">Root CA (DER)</a>
+  </div>
+
+  <section>
+    <h2>Check the fingerprint (SHA-256)</h2>
+    <div class="fp">FE:DF:46:9B:3A:9C:A0:CA:1F:21:5E:9D:C2:3F:BC:38:06:DB:2E:DF:6A:D3:9D:DC:D0:CC:96:E3:6A:0E:2F:1F</div>
+  </section>
+
+  <section>
+    <h2>Windows</h2>
+    <ol><li>Open <code>lab-root-ca.crt</code> → <em>Install Certificate</em> → <em>Local Machine</em>.</li>
+    <li>Choose <em>Place all certificates in the following store</em> → <em>Trusted Root Certification Authorities</em>.</li></ol>
+  </section>
+  <section>
+    <h2>iPhone / iPad</h2>
+    <ol><li>Open this page in Safari and download the <em>Apple profile</em>.</li>
+    <li>Settings → <em>Profile Downloaded</em> → Install.</li>
+    <li>Settings → General → About → <em>Certificate Trust Settings</em> → enable <em>Lab Root CA</em>.</li></ol>
+  </section>
+  <section>
+    <h2>macOS</h2>
+    <ol><li>Download the <em>Apple profile</em> and open it, then System Settings → Privacy &amp; Security → Profiles → Install.</li></ol>
+  </section>
+  <section>
+    <h2>Android</h2>
+    <ol><li>Download <code>lab-root-ca.crt</code>.</li>
+    <li>Settings → Security → More security settings → Encryption &amp; credentials → Install a certificate → <em>CA certificate</em>.</li></ol>
+  </section>
+  <section>
+    <h2>Linux (Debian / Ubuntu)</h2>
+    <pre><code>curl -fsS http://pki.lab.local/install.sh | sudo sh</code></pre>
+  </section>
+  <section>
+    <h2>Firefox</h2>
+    <ol><li>Settings → Privacy &amp; Security → Certificates → <em>View Certificates</em> → Authorities → Import → check <em>websites</em>.</li></ol>
+  </section>
+
+  <footer>The CA can only sign <code>lab.local</code> names and <code>192.168.1.0/24</code> addresses. ACME directory: <code>https://192.168.1.100:8097/acme/acme/directory</code></footer>
+</main>
+</body>
+</html>

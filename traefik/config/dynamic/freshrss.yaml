@@ -1,7 +1,7 @@
 http:
   routers:
     freshrss:
-      rule: "Host(`freshrss.homelab.local`)"
+      rule: "Host(`freshrss.lab.local`)"
       entryPoints:
         - websecure
       service: freshrss

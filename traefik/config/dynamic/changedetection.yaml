@@ -1,7 +1,7 @@
 http:
   routers:
     changedetection:
-      rule: "Host(`changedetection.homelab.local`)"
+      rule: "Host(`changedetection.lab.local`)"
       entryPoints:
         - websecure
       service: changedetection

@@ -1,0 +1,36 @@
+# Lab PKI: step-ca (ACME + JWK) and the pki.lab.local distribution page.
+# The root CA key is NOT here: it stays offline in /root/lab-pki (see COMMANDS.md → HTTPS).
+services:
+
+  step-ca:
+    image: smallstep/step-ca:0.30.2
+    container_name: step-ca
+    hostname: step-ca
+    restart: unless-stopped
+    ports:
+      - "8097:9000"   # https://192.168.1.100:8097 (ACME directory: /acme/acme/directory)
+    dns:
+      - 192.168.1.32  # AdGuard: resolves *.lab.local for ACME http-01 validation
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ./data:/home/step   # config, intermediate CA (key protected by secrets/password), db
+    healthcheck:
+      test: ["CMD", "step", "ca", "health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  pki-web:
+    image: nginx:1.29-alpine
+    container_name: pki-web
+    hostname: pki-web
+    restart: unless-stopped
+    ports:
+      - "8098:80"
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

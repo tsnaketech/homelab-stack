@@ -1,7 +1,7 @@
 http:
   routers:
     overleaf:
-      rule: "Host(`overleaf.homelab.local`)"
+      rule: "Host(`overleaf.lab.local`)"
       entryPoints:
         - websecure
       service: overleaf

@@ -1,7 +1,7 @@
 http:
   routers:
     wallos:
-      rule: "Host(`wallos.homelab.local`)"
+      rule: "Host(`wallos.lab.local`)"
       entryPoints:
         - websecure
       service: wallos

@@ -1,7 +1,7 @@
 http:
   routers:
     libretranslate:
-      rule: "Host(`libretranslate.homelab.local`)"
+      rule: "Host(`libretranslate.lab.local`)"
       entryPoints:
         - websecure
       service: libretranslate

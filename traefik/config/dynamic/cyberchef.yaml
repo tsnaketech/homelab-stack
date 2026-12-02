@@ -1,7 +1,7 @@
 http:
   routers:
     cyberchef:
-      rule: "Host(`cyberchef.homelab.local`)"
+      rule: "Host(`cyberchef.lab.local`)"
       entryPoints:
         - websecure
       service: cyberchef

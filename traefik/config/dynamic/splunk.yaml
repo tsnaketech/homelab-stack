@@ -1,18 +1,16 @@
 http:
   routers:
     splunk:
-      rule: "Host(`splunk.homelab.local`)"
+      rule: "Host(`splunk.lab.local`)"
       entryPoints:
         - websecure
       service: splunk
-      tls: {}
 
     splunk-api:
-      rule: "Host(`api.splunk.homelab.local`)"
+      rule: "Host(`api.splunk.lab.local`)"
       entryPoints:
         - websecure
       service: splunk-api
-      tls: {}
 
   services:
     splunk:

@@ -1,7 +1,7 @@
 http:
   routers:
     stirling-pdf:
-      rule: "Host(`stirling-pdf.homelab.local`)"
+      rule: "Host(`stirling-pdf.lab.local`)"
       entryPoints:
         - websecure
       service: stirling-pdf

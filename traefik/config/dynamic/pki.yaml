@@ -1,0 +1,28 @@
+http:
+  routers:
+    pki:
+      rule: "Host(`pki.lab.local`)"
+      entryPoints:
+        - websecure
+      service: pki
+      middlewares:
+        - security-headers
+
+    # Plain HTTP on purpose: a device must be able to download the root CA before it trusts it
+    pki-http:
+      rule: "Host(`pki.lab.local`)"
+      entryPoints:
+        - web
+      service: pki
+      middlewares:
+        - security-headers
+
+  services:
+    pki:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8098"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

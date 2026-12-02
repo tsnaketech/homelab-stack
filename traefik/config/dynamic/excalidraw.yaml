@@ -1,7 +1,7 @@
 http:
   routers:
     excalidraw:
-      rule: "Host(`excalidraw.homelab.local`)"
+      rule: "Host(`excalidraw.lab.local`)"
       entryPoints:
         - websecure
       service: excalidraw

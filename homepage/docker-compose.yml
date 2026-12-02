@@ -13,7 +13,7 @@ services:
       TZ: ${TZ:-Europe/Paris}
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
-      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS:-homepage.homelab.local,192.168.1.100:8095}
+      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS:-homepage.lab.local,192.168.1.100:8095}
     group_add:
       - "991"   # docker socket group
     volumes:

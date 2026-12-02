@@ -1,7 +1,7 @@
 http:
   routers:
     forgejo:
-      rule: "Host(`forgejo.homelab.local`)"
+      rule: "Host(`forgejo.lab.local`)"
       entryPoints:
         - websecure
       service: forgejo

@@ -1,7 +1,7 @@
 http:
   routers:
     it-tools:
-      rule: "Host(`it-tools.homelab.local`)"
+      rule: "Host(`it-tools.lab.local`)"
       entryPoints:
         - websecure
       service: it-tools

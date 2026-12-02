@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadCertificateFileName</key><string>lab-root-ca.cer</string>
+      <key>PayloadContent</key><data>MIIBmjCCAT+gAwIBAgIRAKueSe7tTvNIaENQ3QfmEHEwCgYIKoZIzj0EAwIwFjEUMBIGA1UEAxMLTGFiIFJvb3QgQ0EwHhcNMjYxMjAyMDAxMzE0WhcNMzYxMTI5MDAxMzE0WjAWMRQwEgYDVQQDEwtMYWIgUm9vdCBDQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABG9ZP0HZjbkcf59IR2NdmPoIA+XKbg8nK17/O87YXCETpMm7O6CDbwunHbBE2qS/V8exajcMqAz5ZrjC5lr+tw6jbjBsMA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBTKXKYZUu0Jz0hay9xTf3Dm9EvUajAnBgNVHR4BAf8EHTAboBkwC4IJbGFiLmxvY2FsMAqHCMCoAQD///8AMAoGCCqGSM49BAMCA0kAMEYCIQDX8mWA1LUqmT1CsxLkKMX2oFbazje3nPGYjob25zI4FgIhAMfuzPVyvz2ivKFwYHQdKIyMDwPZTtvvjxDTwnFIHA69</data>
+      <key>PayloadDescription</key><string>Lab Root CA (lab.local)</string>
+      <key>PayloadDisplayName</key><string>Lab Root CA</string>
+      <key>PayloadIdentifier</key><string>local.lab.pki.rootca.cert</string>
+      <key>PayloadType</key><string>com.apple.security.root</string>
+      <key>PayloadUUID</key><string>CF1A22C4-E0DA-44C0-B84D-1A09662E4CBB</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key><string>Lab Root CA</string>
+  <key>PayloadDescription</key><string>Trust HTTPS certificates of *.lab.local services.</string>
+  <key>PayloadIdentifier</key><string>local.lab.pki.rootca</string>
+  <key>PayloadOrganization</key><string>Lab</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>092E7949-D1D4-4C5B-B819-16C709A21FF4</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>

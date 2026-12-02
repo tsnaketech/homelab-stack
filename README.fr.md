@@ -3,13 +3,14 @@
 *[English](README.md)*
 
 Stacks Docker Compose de mon homelab, déployées sur l'hôte Docker `192.168.1.100` dans `/opt/homelab`.
-Traefik publie chaque service web à l'adresse `http://<service>.homelab.local`, et AdGuard résout ces noms.
+Traefik publie chaque service web à l'adresse `http://<service>.lab.local`, et AdGuard résout ces noms.
 
 ## Organisation
 
 | Chemin | Contenu |
 |--------|---------|
-| `traefik/` | Reverse proxy (ports 80/443, tableau de bord sur 8888). Les routes sont dans `config/dynamic/<service>.yaml`. `homelab-ca.crt` : CA racine à installer sur tes appareils pour le HTTPS. |
+| `traefik/` | Reverse proxy (ports 80/443, tableau de bord sur 8888). Les routes sont dans `config/dynamic/<service>.yaml`. Les certificats viennent de step-ca (ACME). |
+| `pki/` | PKI du lab : step-ca (CA ACME) et la page `http://pki.lab.local` pour installer la CA racine sur tes appareils. |
 | `arcane/` | Interface web qui gère les stacks de `services/`. |
 | `homepage/` | Page d'accueil du homelab (`config/*.yaml`). |
 | `dozzle/` | Logs des conteneurs, avec des agents sur les autres machines. |
@@ -35,5 +36,5 @@ Il faut les sauvegarder à part.
 
 ## Dépôts
 
-- Principal : Forgejo, `https://forgejo.homelab.local/tsnaketech/homelab-stack`
+- Principal : Forgejo, `https://forgejo.lab.local/tsnaketech/homelab-stack`
 - Miroir (lecture seule, synchronisé par Forgejo à chaque push) : https://github.com/tsnaketech/homelab-stack

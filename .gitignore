@@ -19,5 +19,6 @@ services/wallos/logos/
 # Local leftovers
 *.disabled
 
-# Traefik certificate and key (the public CA certificate traefik/homelab-ca.crt is versioned)
+# Traefik certificates and ACME storage (the public root CA is versioned in pki/web/)
 traefik/certs/
+traefik/acme/

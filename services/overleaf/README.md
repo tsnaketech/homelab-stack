@@ -39,7 +39,7 @@ Container names: `overleaf`, `overleaf-mongo`, `overleaf-redis`.
 ## 3. Installation
 
 1. Adjust the settings:
-   - `OVERLEAF_SITE_URL` (in `docker-compose.yml`): actual access URL (here `https://overleaf.homelab.local`, through Traefik)
+   - `OVERLEAF_SITE_URL` (in `docker-compose.yml`): actual access URL (here `https://overleaf.lab.local`, through Traefik)
    - `OVERLEAF_INVITE_TOKEN_SECRET` (in `.env`, see `cp .env.example .env`): replace with a strong value:
      ```bash
      openssl rand -hex 32
@@ -87,9 +87,9 @@ The command prints an activation link to open in the browser to set the password
 
 ## 5. Access
 
-- Web interface: `https://overleaf.homelab.local/` (or directly `http://192.168.1.100:8091/`)
-- Administration: `https://overleaf.homelab.local/admin`
-- User creation: `https://overleaf.homelab.local/admin/register`
+- Web interface: `https://overleaf.lab.local/` (or directly `http://192.168.1.100:8091/`)
+- Administration: `https://overleaf.lab.local/admin`
+- User creation: `https://overleaf.lab.local/admin/register`
 
 ## 6. Persistent data
 

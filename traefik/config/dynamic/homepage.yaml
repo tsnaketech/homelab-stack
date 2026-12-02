@@ -1,7 +1,7 @@
 http:
   routers:
     homepage:
-      rule: "Host(`homepage.homelab.local`)"
+      rule: "Host(`homepage.lab.local`)"
       entryPoints:
         - websecure
       service: homepage

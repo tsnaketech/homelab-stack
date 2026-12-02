@@ -11,15 +11,17 @@ services:
       - "8888:8080"   # dashboard
     environment:
       TZ: ${TZ:-Europe/Paris}
+      LEGO_CA_CERTIFICATES: /etc/traefik/certs/root_ca.crt   # trust the lab root CA when talking to step-ca
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
       - ./config/dynamic:/etc/traefik/dynamic:ro
-      - ./certs:/etc/traefik/certs:ro   # *.homelab.local certificate (local CA, not in git)
+      - ./certs:/etc/traefik/certs:ro   # fallback *.lab.local certificate + lab root CA (not in git)
+      - ./acme:/etc/traefik/acme        # certificates obtained from step-ca (not in git)
       - ./logs:/var/log/traefik
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.traefik.rule=Host(`traefik.homelab.local`)"
+      - "traefik.http.routers.traefik.rule=Host(`traefik.lab.local`)"
       - "traefik.http.routers.traefik.entrypoints=websecure"
       - "traefik.http.routers.traefik.service=api@internal"
       - "traefik.http.routers.traefik.middlewares=security-headers@file"
@@ -33,7 +35,7 @@ services:
       TZ: ${TZ:-Europe/Paris}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.whoami.rule=Host(`whoami.homelab.local`)"
+      - "traefik.http.routers.whoami.rule=Host(`whoami.lab.local`)"
       - "traefik.http.routers.whoami.entrypoints=websecure"
       - "traefik.http.routers.whoami.middlewares=security-headers@file"
 

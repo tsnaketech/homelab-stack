@@ -1,0 +1,10 @@
+# EMERGENCY ONLY - fallback certificate (*.lab.local, *.splunk.lab.local), issued by the lab step-ca for 2 years.
+# Not loaded by default: while it is in dynamic/, Traefik considers every name covered and stops
+# requesting certificates from step-ca. Use it only if step-ca is down and ACME certificates expired:
+#   cp config/fallback/tls-fallback.yaml config/dynamic/      (remove it once step-ca is back)
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /etc/traefik/certs/lab.crt
+        keyFile: /etc/traefik/certs/lab.key

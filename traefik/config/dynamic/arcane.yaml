@@ -1,7 +1,7 @@
 http:
   routers:
     arcane:
-      rule: "Host(`arcane.homelab.local`)"
+      rule: "Host(`arcane.lab.local`)"
       entryPoints:
         - websecure
       service: arcane

@@ -1,7 +1,7 @@
 http:
   routers:
     dozzle:
-      rule: "Host(`dozzle.homelab.local`)"
+      rule: "Host(`dozzle.lab.local`)"
       entryPoints:
         - websecure
       service: dozzle

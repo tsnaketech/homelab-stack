@@ -1,7 +1,7 @@
 http:
   routers:
     drawio:
-      rule: "Host(`drawio.homelab.local`)"
+      rule: "Host(`drawio.lab.local`)"
       entryPoints:
         - websecure
       service: drawio

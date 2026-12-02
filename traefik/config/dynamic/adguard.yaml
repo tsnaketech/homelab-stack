@@ -1,7 +1,7 @@
 http:
   routers:
     adguard:
-      rule: "Host(`adguard.homelab.local`)"
+      rule: "Host(`adguard.lab.local`)"
       entryPoints:
         - websecure
       service: adguard

@@ -19,8 +19,9 @@ Follow "Add a service" in `COMMANDS.md`:
 - Take the next free port from `PORTS.md` and update the table and the "Next free port" line.
 - Add the Traefik route `traefik/config/dynamic/<name>.yaml` (copy an existing one: entrypoint `websecure`,
   middleware `security-headers`, backend `http://192.168.1.100:<port>`). Traefik reloads this directory by itself.
-  HTTPS is automatic for `<name>.homelab.local` (wildcard certificate); a deeper name needs a new certificate (see "HTTPS" in `COMMANDS.md`).
-- Apps that need their public URL (e.g. `NEXTAUTH_URL`, `*_APP_URL`, `*_SITE_URL`) use `https://<name>.homelab.local`.
+  HTTPS is automatic: Traefik gets a certificate for `<name>.lab.local` from step-ca (see "HTTPS" in `COMMANDS.md`).
+  Never add a default certificate in `traefik/config/dynamic/` (it would stop ACME issuance).
+- Apps that need their public URL (e.g. `NEXTAUTH_URL`, `*_APP_URL`, `*_SITE_URL`) use `https://<name>.lab.local`.
 - Add the service to `homepage/config/services.yaml` if it should appear on the dashboard.
 
 ## Making changes

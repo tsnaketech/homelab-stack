@@ -9,16 +9,23 @@ api:
 entryPoints:
   web:
     address: ":80"
-    http:
-      redirections:          # every HTTP request is redirected to HTTPS
-        entryPoint:
-          to: websecure
-          scheme: https
-          permanent: true
+    # HTTP -> HTTPS is done by the low-priority catch-all router in dynamic/redirect.yaml,
+    # so pki.lab.local can stay reachable over plain HTTP (devices without the root CA yet).
   websecure:
     address: ":443"
     http:
-      tls: {}                # TLS on every router of this entrypoint (certificate: dynamic/tls.yaml)
+      tls:
+        certResolver: stepca   # one certificate per router, from the lab step-ca (fallback: dynamic/tls.yaml)
+
+certificatesResolvers:
+  stepca:
+    acme:
+      caServer: https://192.168.1.100:8097/acme/acme/directory
+      email: admin@lab.local
+      storage: /etc/traefik/acme/acme.json
+      certificatesDuration: 2160   # hours: step-ca issues 90-day certificates, renewed 30 days before expiry
+      httpChallenge:
+        entryPoint: web
 
 providers:
   docker:

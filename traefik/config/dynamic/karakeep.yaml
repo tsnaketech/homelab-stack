@@ -1,7 +1,7 @@
 http:
   routers:
     karakeep:
-      rule: "Host(`karakeep.homelab.local`)"
+      rule: "Host(`karakeep.lab.local`)"
       entryPoints:
         - websecure
       service: karakeep
