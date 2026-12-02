@@ -125,3 +125,23 @@ docker exec step-ca rm -f /tmp/lab.crt /tmp/lab.key; chmod 600 /opt/homelab/trae
 
 ### Intermediate CA (expires 10 years after creation, Dec 2036)
 Re-signing it needs the offline root key (`/root/lab-pki/root_ca.key`, password `root.pass`): see `step ca init --root --key` / `step certificate create --profile intermediate-ca`.
+
+## CI: Forgejo Actions runner (Forgejo LXC 192.168.1.107)
+`/opt/forgejo-runner` on the Forgejo LXC (not in this repo): `docker-compose.yml`, `data/config.yml`, `data/.runner`
+(registration secret, never copy), `certs/lab-root-ca.crt` (mounted read-only into jobs).
+
+- Runner `forgejo-lxc`, image `data.forgejo.org/forgejo/runner:13`, global (all repos), 1 job at a time (1 GB RAM).
+- Labels `docker`, `ubuntu-latest`, `debian-latest` -> `data.forgejo.org/oci/node:22-bookworm`.
+- The runner talks to `http://forgejo:3000` (network `forgejo_default`); jobs use `https://forgejo.lab.local` and trust the
+  lab CA through `NODE_EXTRA_CA_CERTS` and a git `sslCAInfo` scoped to forgejo.lab.local. Jobs need the LXC DNS on AdGuard.
+- Jobs run as sibling containers through the host Docker socket: only for my own repos, never for third-party code.
+
+Workflow file: `.forgejo/workflows/<name>.yml` with `runs-on: docker`.
+```bash
+cd /opt/forgejo-runner && docker compose logs --tail 50      # on 192.168.1.107
+# re-register (e.g. after deleting the runner in Site administration -> Actions -> Runners):
+TOKEN=$(docker exec -u git forgejo forgejo forgejo-cli actions generate-runner-token)
+docker run --rm -u 1000:1000 --network forgejo_default -v /opt/forgejo-runner/data:/data -e TOKEN data.forgejo.org/forgejo/runner:13 \
+  sh -c 'forgejo-runner register --no-interactive --config /data/config.yml --instance http://forgejo:3000 --token "$TOKEN" --name forgejo-lxc'
+unset TOKEN; docker compose restart
+```

@@ -32,7 +32,7 @@ Follow "Add a service" in `COMMANDS.md`:
 
   | Host | IP | SSH account | Notes |
   |------|----|-------------|-------|
-  | Forgejo | `192.168.1.107` | `root` | `/opt/forgejo`; `ROOT_URL` comes from `.env` (it overwrites `app.ini`) |
+  | Forgejo | `192.168.1.107` | `root` | `/opt/forgejo`; `ROOT_URL` comes from `.env` (it overwrites `app.ini`). CI runner: `/opt/forgejo-runner` (Forgejo Runner 13, label `docker`, 1 job at a time) |
   | Nod | `192.168.1.111` | `root` | `/opt/nod/deployment/self-host` |
   | n8n | `192.168.1.112` | `n8n` | `/opt/n8n`; public URL `n8n.<public-domain>` |
   | Splunk | `192.168.1.71` | `splunk` (no sudo) | native `/opt/splunk`; restart with `/opt/splunk/bin/splunk restart` |
