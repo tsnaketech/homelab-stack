@@ -87,6 +87,16 @@ docker exec -it step-ca step ca certificate host.lab.local host.crt host.key --p
 docker cp step-ca:/home/step/host.crt . && docker cp step-ca:/home/step/host.key . && docker exec step-ca rm /home/step/host.crt /home/step/host.key
 ```
 
+### Splunk (192.168.1.71)
+Splunk Web (8000) and splunkd (8089) use a lab certificate (`splunk.lab.local`, `api.splunk.lab.local`, IP `192.168.1.71`), valid 1 year.
+- Files on Splunk: `/opt/splunk/etc/auth/lab/` (key generated there, never copied). Config: `[sslConfig]` in `server.conf`
+  (`serverCert`, `sslRootCAPath` = Splunk default CAs + lab root), `privKeyPath`/`serverCert` in `web.conf`.
+  Backup of the previous config: `/opt/splunk/etc/system/local/backup-lab-2026-12-02/`.
+- Traefik verifies Splunk with the lab root (`splunk-transport` in `traefik/config/dynamic/splunk.yaml`).
+- Renewal: `pki/scripts/renew-splunk.sh` (renews when < 30 days left, `--force` to renew now; restarts Splunk).
+  SSH access: `/root/.ssh/id_ed25519_splunk`, account `splunk`. Schedule it, e.g. `/etc/cron.d/lab-pki-renew-splunk`:
+  `17 4 * * * root /opt/homelab/pki/scripts/renew-splunk.sh >> /var/log/lab-pki-renew-splunk.log 2>&1`
+
 ### Renew the emergency wildcard (before December 2028)
 ```bash
 docker exec -i step-ca sh -c 'umask 077; cat > /tmp/pp; cd /tmp && step ca certificate "*.lab.local" lab.crt lab.key \
