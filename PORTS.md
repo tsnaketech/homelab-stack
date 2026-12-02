@@ -27,5 +27,11 @@ Host: `192.168.1.100` — Traefik reverse proxy: `https://<service>.lab.local` (
 | forgejo         | 3000, 2222| 3000, 22       | https://forgejo.lab.local         | LXC 192.168.1.107: /opt/forgejo |
 | n8n             | 80        | —              | https://n8n.lab.local             | LXC 192.168.1.112          |
 | nod             | 4310      | 4310           | https://nod.lab.local | LXC 192.168.1.111: /opt/nod |
+| splunk (web)    | 8000      | —              | https://splunk.lab.local          | LXC 192.168.1.71: /opt/splunk |
+| splunk (API)    | 8089      | —              | https://api.splunk.lab.local      | LXC 192.168.1.71: /opt/splunk |
+| splunk (HEC)    | 8088      | —              | — (direct, HTTPS lab cert)        | LXC 192.168.1.71: /opt/splunk |
+| splunk (S2S)    | 9999      | —              | — (forwarders, plain TCP)         | LXC 192.168.1.71: /opt/splunk |
+| splunk (syslog) | 5515-5518 tcp/udp, 10000 tcp | — | — (Juniper switch, FortiGate, Stormshield, VMware, Juniper) | LXC 192.168.1.71: /opt/splunk |
+| splunk (KV store) | 8191    | —              | — (internal)                      | LXC 192.168.1.71: /opt/splunk |
 
 Next free port: **8099**.
