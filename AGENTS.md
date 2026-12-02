@@ -28,6 +28,36 @@ Follow "Add a service" in `COMMANDS.md`:
 
 - Validate a compose file with `docker compose config -q` before `docker compose up -d`.
 - After a change, check the container (`docker compose ps`, `docker compose logs --tail 50`) and its URL.
-- Stacks on other hosts (Forgejo `192.168.1.107`, Nod `192.168.1.111`, n8n `192.168.1.112`) are reached over SSH;
-  ask before acting on them.
+- Other hosts are reached over SSH with one key per host (`/root/.ssh/id_ed25519_<app>`); ask before acting on them:
+
+  | Host | IP | SSH account | Notes |
+  |------|----|-------------|-------|
+  | Forgejo | `192.168.1.107` | `root` | `/opt/forgejo`; `ROOT_URL` comes from `.env` (it overwrites `app.ini`) |
+  | Nod | `192.168.1.111` | `root` | `/opt/nod/deployment/self-host` |
+  | n8n | `192.168.1.112` | `n8n` | `/opt/n8n`; public URL `n8n.<public-domain>` |
+  | Splunk | `192.168.1.71` | `splunk` (no sudo) | native `/opt/splunk`; restart with `/opt/splunk/bin/splunk restart` |
+
+  All of them are Proxmox LXCs: their DNS (`/etc/resolv.conf`) is set on the Proxmox host (`pct set`), not inside.
 - Destructive actions (`docker compose down -v`, deleting `data/`, removing images or volumes) require explicit approval.
+
+## TLS and DNS
+
+- Internal names are `*.lab.local`, resolved by AdGuard `192.168.1.32` (rewrite `*.lab.local` -> `192.168.1.100`).
+- The lab root CA is name-constrained to `lab.local` and `192.168.1.0/24`: it cannot sign public names.
+  Its key is offline in `/root/lab-pki/`; never copy it, never commit it.
+- A host outside Traefik that talks to a lab service must trust `pki/web/lab-root-ca.crt`; do not use
+  `insecureSkipVerify` / `noTLSVerify` against lab certificates.
+- Certificates issued outside Traefik need a renewal job (example: `pki/scripts/renew-splunk.sh`, cron
+  `/etc/cron.d/lab-pki-renew-splunk`). Generate the key on the target host, send only the CSR to step-ca.
+
+## Public exposure (Cloudflare)
+
+- The public domain is not written in this repository (public mirror): use `<public-domain>` in docs.
+
+- Public access goes only through the Cloudflare Tunnel (`cloudflared`) on the public domain (`<service>.<public-domain>`); never open ports on the router.
+- Every public hostname must be behind a Cloudflare Access application (Allow policy on the owner's e-mail).
+  Exceptions are explicit Bypass applications on precise paths only, e.g. n8n `/webhook`, `/webhook-test`,
+  `/webhook-waiting`, `/form`, `/mcp`.
+- Do not use a wildcard hostname (`*.<public-domain>`) in an Access application: it changes the policy of every service.
+- Publish only web UIs (e.g. Splunk 8000), never management APIs or ingestion ports (Splunk 8089, 8088, 9999).
+- After a change, test from outside: protected URLs must redirect (302) to the Cloudflare Access login page (`<team>.cloudflareaccess.com`).
