@@ -137,6 +137,7 @@ Re-signing it needs the offline root key (`/root/lab-pki/root_ca.key`, password 
 - Jobs run as sibling containers through the host Docker socket: only for my own repos, never for third-party code.
 
 Workflow file: `.forgejo/workflows/<name>.yml` with `runs-on: docker`.
+Sandbox repo to try workflows: `tsnaketech/test` (push credentials for the `claude` account: `/root/.git-credentials-forgejo-test`).
 ```bash
 cd /opt/forgejo-runner && docker compose logs --tail 50      # on 192.168.1.107
 # re-register (e.g. after deleting the runner in Site administration -> Actions -> Runners):
