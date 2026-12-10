@@ -24,6 +24,7 @@ Host: `192.168.1.100` — Traefik reverse proxy: `https://<service>.lab.local` (
 | it-tools        | 8093      | 80             | https://it-tools.lab.local        | /opt/homelab/services/it-tools     |
 | karakeep        | 8094      | 3000           | https://karakeep.lab.local        | /opt/homelab/services/karakeep     |
 | wallos          | 8282      | 80             | https://wallos.lab.local          | /opt/homelab/services/wallos       |
+| fifty-fifty     | 8099      | 3000           | https://fifty-fifty.lab.local     | /opt/homelab/services/fifty-fifty  |
 | forgejo         | 3000, 2222| 3000, 22       | https://forgejo.lab.local         | LXC 192.168.1.107: /opt/forgejo |
 | n8n             | 80        | —              | https://n8n.lab.local             | LXC 192.168.1.112          |
 | nod             | 4310      | 4310           | https://nod.lab.local | LXC 192.168.1.111: /opt/nod |
@@ -35,4 +36,4 @@ Host: `192.168.1.100` — Traefik reverse proxy: `https://<service>.lab.local` (
 | splunk (syslog) | 5515-5518 tcp/udp, 10000 tcp | — | — (Juniper switch, FortiGate, Stormshield, VMware, Juniper) | LXC 192.168.1.71: /opt/splunk |
 | splunk (KV store) | 8191    | —              | — (internal)                      | LXC 192.168.1.71: /opt/splunk |
 
-Next free port: **8099**.
+Next free port: **8100**.

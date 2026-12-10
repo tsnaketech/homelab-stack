@@ -96,6 +96,13 @@
         server: local
         container: overleaf
         siteMonitor: http://192.168.1.100:8091
+    - Fifty-Fifty:
+        icon: https://fifty-fifty.lab.local/icon.svg
+        href: https://fifty-fifty.lab.local
+        description: Shared household budget
+        server: local
+        container: fifty-fifty
+        siteMonitor: http://192.168.1.100:8099/api/health
 
 - Tools:
     - CyberChef:

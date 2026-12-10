@@ -1,0 +1,19 @@
+http:
+  routers:
+    fifty-fifty:
+      rule: "Host(`fifty-fifty.lab.local`)"
+      entryPoints:
+        - websecure
+      service: fifty-fifty
+      middlewares:
+        - security-headers
+
+  services:
+    fifty-fifty:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.100:8099"
+        healthCheck:
+          path: /api/health
+          interval: 30s
+          timeout: 5s
