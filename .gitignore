@@ -25,3 +25,11 @@ traefik/acme/
 
 # Personal app
 services/fifty-fifty
+
+# Local agent tooling and Node dependencies (not part of the homelab)
+node_modules/
+.agents/
+.claude/
+package.json
+package-lock.json
+skills-lock.json
