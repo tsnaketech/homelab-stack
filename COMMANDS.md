@@ -135,6 +135,13 @@ Re-signing it needs the offline root key (`/root/lab-pki/root_ca.key`, password 
 - The runner talks to `http://forgejo:3000` (network `forgejo_default`); jobs use `https://forgejo.lab.local` and trust the
   lab CA through `NODE_EXTRA_CA_CERTS` and a git `sslCAInfo` scoped to forgejo.lab.local. Jobs need the LXC DNS on AdGuard.
 - Jobs run as sibling containers through the host Docker socket: only for my own repos, never for third-party code.
+- The runner ignores `options` set in a workflow `container:` block: job container options live only in
+  `container.options` of `data/config.yml`:
+  - `--dns-search .`: the LXC has `search lab.local` and AdGuard rewrites `*.lab.local` to Traefik. Resolvers that try
+    the search domain first (pnpm 12) would get `registry.npmjs.org.lab.local` -> Traefik -> lab certificate
+    (`invalid peer certificate: UnknownIssuer`).
+  - `--security-opt seccomp=unconfined`: lets Buildah create user namespaces to build images without the Docker socket
+    (vfs storage, chroot isolation; no `/dev/fuse` in the LXC). Applies to every job.
 
 Workflow file: `.forgejo/workflows/<name>.yml` with `runs-on: docker`.
 Sandbox repo to try workflows: `tsnaketech/test` (push credentials for the `claude` account: `/root/.git-credentials-forgejo-test`).
