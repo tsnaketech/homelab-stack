@@ -27,6 +27,7 @@ Host: `192.168.1.100` — Traefik reverse proxy: `https://<service>.lab.local` (
 | forgejo         | 3000, 2222| 3000, 22       | https://forgejo.lab.local         | LXC 192.168.1.107: /opt/forgejo |
 | n8n             | 80        | —              | https://n8n.lab.local             | LXC 192.168.1.112          |
 | nod             | 4310      | 4310           | https://nod.lab.local | LXC 192.168.1.111: /opt/nod |
+| syncthing       | 8384, 22000 tcp/udp, 21027 udp | — | https://syncthing.lab.local | LXC 192.168.1.102: /opt/syncthing |
 | splunk (web)    | 8000      | —              | https://splunk.lab.local          | LXC 192.168.1.71: /opt/splunk |
 | splunk (API)    | 8089      | —              | https://api.splunk.lab.local      | LXC 192.168.1.71: /opt/splunk |
 | splunk (HEC)    | 8088      | —              | — (direct, HTTPS lab cert)        | LXC 192.168.1.71: /opt/splunk |

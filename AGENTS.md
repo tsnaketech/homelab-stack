@@ -36,6 +36,7 @@ Follow "Add a service" in `COMMANDS.md`:
   | Nod | `192.168.1.111` | `root` | `/opt/nod/deployment/self-host` |
   | n8n | `192.168.1.112` | `n8n` | `/opt/n8n`; public URL `n8n.<public-domain>` |
   | Splunk | `192.168.1.71` | `splunk` (no sudo) | native `/opt/splunk`; restart with `/opt/splunk/bin/splunk restart` |
+  | Syncthing | `192.168.1.102` | `root` | `/opt/syncthing` (config and synced Obsidian notes) |
 
   All of them are Proxmox LXCs: their DNS (`/etc/resolv.conf`) is set on the Proxmox host (`pct set`), not inside.
 - Destructive actions (`docker compose down -v`, deleting `data/`, removing images or volumes) require explicit approval.
