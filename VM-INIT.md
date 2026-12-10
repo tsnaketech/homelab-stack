@@ -199,6 +199,32 @@ All lines must succeed, the account must be in the `docker` group, and `/opt/<ap
 - **Docs**: record the machine and its ports in `/opt/homelab/services/PORTS.md`.
 - **Proxmox**: take a snapshot / schedule a backup of the new CT or VM.
 
+---
+
+## 12. Shell and Vim config (optional) — [admin], then [target]
+
+Same `.bashrc`, `.bash_aliases` and Vim settings as on `homelab`, from `/opt/homelab/dotfiles/`.
+
+[admin] send the files to the account's home:
+
+```bash
+scp -i "$KEY" -o IdentitiesOnly=yes /opt/homelab/dotfiles/{bashrc,bash_aliases,vimrc.local} "$APP_USER@$TARGET_IP:"
+```
+
+[target] install them for root and the account (`vimrc.local` applies to every user):
+
+```bash
+cd /home/$APP_USER
+apt-get install -y vim
+for h in /root /home/$APP_USER; do
+  install -m 644 bashrc "$h/.bashrc"
+  install -m 644 bash_aliases "$h/.bash_aliases"
+done
+chown "$APP_USER:$APP_USER" /home/$APP_USER/.bashrc /home/$APP_USER/.bash_aliases
+install -m 644 vimrc.local /etc/vim/vimrc.local
+rm bashrc bash_aliases vimrc.local
+```
+
 ## Removing access
 
 To revoke the admin machine's access later, on the target:

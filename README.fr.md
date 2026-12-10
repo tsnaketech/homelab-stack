@@ -18,6 +18,7 @@ Traefik publie chaque service web à l'adresse `https://<service>.lab.local`, et
 | `PORTS.md` | Port et adresse de chaque service, et prochain port libre. |
 | `COMMANDS.md` | Commandes courantes : gérer une stack, ajouter un service, HTTPS / PKI, miroir GitHub. |
 | `VM-INIT.md` | Procédure pour préparer une nouvelle VM/LXC Debian qui accueillera une stack. |
+| `dotfiles/` | Config du shell (`bashrc`, `bash_aliases`) et de Vim (`vimrc.local`) commune aux hôtes ; installation à l’étape 12 de `VM-INIT.md`. |
 | `AGENTS.md` | Règles pour les agents IA qui travaillent sur ce dépôt (`CLAUDE.md` y renvoie). |
 
 Certains services tournent sur d'autres machines (Forgejo, n8n, Nod, Splunk) ; ils sont listés dans `PORTS.md`.

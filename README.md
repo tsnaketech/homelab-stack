@@ -18,6 +18,7 @@ Every web service is published by Traefik at `https://<service>.lab.local`; AdGu
 | `PORTS.md` | Port and URL of every service, plus the next free port. |
 | `COMMANDS.md` | Common commands: managing a stack, adding a service, HTTPS / PKI, GitHub mirror. |
 | `VM-INIT.md` | Checklist to prepare a new Debian VM/LXC for a stack. |
+| `dotfiles/` | Shell (`bashrc`, `bash_aliases`) and Vim (`vimrc.local`) config shared by the hosts; install in `VM-INIT.md` step 12. |
 | `AGENTS.md` | Rules for AI agents working on this repository (`CLAUDE.md` points to it). |
 
 Some services run on other machines (Forgejo, n8n, Nod, Splunk); `PORTS.md` lists them.

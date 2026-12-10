@@ -1,0 +1,132 @@
+alias delpymanaged="rm /usr/lib/python3.11/EXTERNALLY-MANAGED"
+
+# Alias
+
+alias sudo="sudo "
+
+## Utils
+alias c="clear"
+alias cls="clear"
+alias df="df -h"
+alias du="du -h"
+alias myip="wget -qO- https://api.ipify.org | xargs echo"
+alias myip6="wget -qO- https://ipecho.net/plain | xargs echo"
+
+## Change Directories
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias .....="cd ../../../../"
+alias ......="cd ../../../../.."
+alias 1d="cd .."
+alias 2d="cd ../.."
+alias 3d="cd ../../.."
+alias 4d="cd ../../../.."
+alias 5d="cd ../../../../.."
+
+## Commands
+### grep
+alias grep="grep --color=auto"
+alias fgrep="fgrep --color=auto"
+alias egrep="egrep --color=auto"
+
+### history
+alias h="history"
+alias h1="history 10"
+alias h2="history 20"
+alias h3="history 30"
+alias hgrep='history | grep'
+
+### ls
+alias ls="ls --color=auto"
+alias ll="ls -alF"
+alias la="ls -A"
+alias lt="ls -lt"
+alias lr="ls -ltr"
+alias l="ls -CF"
+
+## Compress/Uncompress
+alias tgz="tar -zcvf "
+alias untgz="tar -zxvf "
+alias tbz="tar -jcvf "
+alias untbz="tar -jxvf "
+alias tgx="tar -Jcvf "
+alias untgx="tar -Jxvf "
+
+## Log
+alias log="cd /var/log/"
+alias authlog="sudo tail -30 /var/log/auth.log"
+alias cronlog="sudo tail -30 /var/log/cron.log"
+alias dpkjlog="sudo tail -30 /var/log/dpkg.log"
+alias kernlog="sudo tail -30 /var/log/kern.log"
+alias maillog="sudo tail -30 /var/log/mail.log"
+alias messagelog="sudo tail -30 /var/log/message"
+alias sysloglog="sudo tail -30 /var/log/syslog"
+alias userlog="sudo tail -30 /var/log/user.log"
+
+## Get top process eating cpu
+alias pscpu="ps auxf | sort -nr -k 3"
+alias pscpu10="ps auxf | sort -nr -k 3 | head -10"
+
+## Get top process eating memory
+alias psmem="ps auxf | sort -nr -k 4"
+alias psmem10="ps auxf | sort -nr -k 4 | head -10"
+
+## Launch Simple HTTP Server
+alias serve="python3 -m http.server "
+
+## Package
+alias ins="sudo apt install"
+alias update="sudo apt-get update"
+alias upgrade="sudo apt-get upgrade"
+alias distup="sudo apt-get dist-upgrade"
+alias sysup="update && upgrade && distup"
+
+## Services
+### nginx
+alias rnginx="sudo service nginx restart"
+alias snginx="sudo service nginx status"
+alias stnginx="sudo service nginx start"
+
+## Show open ports
+alias ports="sudo netstat -tulanp"
+
+## System
+### info
+alias cpuinfo="lscpu"
+alias gpumeminfo="grep -i --color memory /var/log/Xorg.0.log"
+alias meminfo="free -h -m -l -t"
+alias paux='ps aux | grep'
+
+### state
+alias reboot="sudo /sbin/reboot"
+alias poweroff="sudo /sbin/poweroff"
+alias halt="sudo /sbin/halt"
+alias shutdown="sudo /sbin/shutdown"
+
+### stockage
+alias most='du -hsx * | sort -rh | head -10'
+alias partusage='df -hlT --exclude-type=tmpfs --exclude-type=devtmpfs'
+
+alias hhh='history | grep -iE -e $1 | less'
+
+
+# Alias Fonction
+# function_name() {
+#   actions
+# }
+
+svc(){ sudo service $1 $2; }
+
+wt(){ wget $1 -O $2; }
+
+m4(){ wget -q -o /dev/null "$1" -O "$2.mp4" & }
+
+mkcd() { mkdir -p "$1" && cd "$1"; }
+
+va() { vi ~/.bash_aliases && source ~/.bash_aliases; }
+
+vb() { vi ~/.bashrc && source ~/.bashrc; }
+
+
+
